@@ -86,7 +86,7 @@ async function init() {
   try {
     loadEasyModePreference();
 
-      const response = await fetch("https://gist.githubusercontent.com/KalasLavas/26de97ddeadebe3724e860a8c774b933/raw/ddfa1bfd883a0e2c061a9802a002ef049d029946/db.json");
+    const response = await fetch("https://gist.githubusercontent.com/KalasLavas/26de97ddeadebe3724e860a8c774b933/raw/ddfa1bfd883a0e2c061a9802a002ef049d029946/db.json");
     if (!response.ok) {
       throw new Error("Unable to load db.json");
     }
@@ -263,7 +263,7 @@ function submitGuess(rawInput) {
 function finishGame(selectedPath) {
   state.finished = true;
   const shortestPath = findShortestPath(state.startId, state.endId);
-  const playerSteps = Math.max(0, selectedPath.length - 2);
+  const playerSteps = Math.max(0, state.visited.length - 2);
   const shortestSteps = Math.max(0, shortestPath.length - 2);
   const extra = Math.max(0, playerSteps - shortestSteps);
 
